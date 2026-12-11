@@ -207,7 +207,8 @@ let accounts = [];
 let paymentSettings = [];
 let cart = {};
 let activeFilter = "all";
-let searchTerm = "";\nlet cardToken = new URLSearchParams(location.search).get("card");
+let searchTerm = "";
+let cardToken = new URLSearchParams(location.search).get("card");
 
 const $ = id => document.getElementById(id);
 const money = n => "L " + Number(n || 0).toFixed(2);
