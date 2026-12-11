@@ -378,8 +378,9 @@ async function lookupLoyalty(){
  out.innerHTML='<div class="customer-loyalty-card"><div><div class="clc-brand">BLOOM</div><div class="clc-sub">ACCESORIOS</div><div class="clc-name">'+escapeHtml(c.full_name)+'</div><small>TARJETA DE FIDELIDAD</small><p><b>'+Number(c.stamps)+'/10 SELLOS</b></p><div class="clc-stamps">'+Array.from({length:10},(_,i)=>'<span class="clc-stamp '+(i<Number(c.stamps)?'done':'')+'">'+(i<Number(c.stamps)?'♥':i+1)+'</span>').join('')+'</div><small>Ciclos completados: '+Number(c.completed_cycles)+'</small></div><div class="clc-side"><div style="font-size:48px">▦</div><b>Tu QR personal</b><p>Presenta tu tarjeta en tus compras y acumula 10 sellos para recibir una sorpresa.</p><div class="clc-flower">✿</div></div></div>';
 }
 $("lookupLoyalty").onclick=lookupLoyalty;
-if(cardToken){$("mi-tarjeta").scrollIntoView({behavior:"smooth"});$("loyaltyPhone").focus()}
+async function applyLoyaltySetting(){const section=$("mi-tarjeta");const {data,error}=await db.from("loyalty_settings").select("is_active").eq("id",1).maybeSingle();section.style.display=(!error&&data?.is_active)?"":"none";if(cardToken&&section.style.display!=="none"){section.scrollIntoView({behavior:"smooth"});$("loyaltyPhone").focus()}}
 
+applyLoyaltySetting();
 loadCart();
 loadProducts();
 loadAccounts();
