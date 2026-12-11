@@ -150,7 +150,13 @@ footer{background:var(--blue2);color:var(--navy);margin-top:20px}
   <div id="status" class="spinner">Cargando productos...</div>
   <div id="catalog"></div>
 
-  <section id="pago" class="payment-box">
+  <section id="mi-tarjeta" class="payment-box">
+ <div class="section-head" style="margin:0"><div><h2>♡ Mi tarjeta BLOOM</h2><span>Consulta tus sellos y recompensas.</span></div></div>
+ <p class="notice">Si ya tienes tu tarjeta digital, introduce tu teléfono y consulta tu progreso. Cada 10 compras completas recibes una sorpresa.</p>
+ <div class="checkout" style="max-width:460px;margin-top:14px"><input id="loyaltyPhone" type="tel" placeholder="Teléfono registrado"><button class="primary" id="lookupLoyalty">Consultar mi tarjeta</button></div>
+ <div id="loyaltyResult" style="margin-top:14px"></div>
+</section>
+<section id="pago" class="payment-box">
     <div class="section-head" style="margin:0">
       <div><h2>💳 Métodos de pago</h2><span>Realiza tu transferencia y envíanos el comprobante por WhatsApp.</span></div>
     </div>
@@ -201,7 +207,7 @@ let accounts = [];
 let paymentSettings = [];
 let cart = {};
 let activeFilter = "all";
-let searchTerm = "";
+let searchTerm = "";\nlet cardToken = new URLSearchParams(location.search).get("card");
 
 const $ = id => document.getElementById(id);
 const money = n => "L " + Number(n || 0).toFixed(2);
