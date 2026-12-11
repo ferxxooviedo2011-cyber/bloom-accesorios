@@ -364,6 +364,21 @@ $("whatsappOrder").onclick=async()=>{
   window.open("https://wa.me/50494439739?text="+encodeURIComponent(msg),"_blank");
 };
 
+
+async function lookupLoyalty(){
+ const phone=$("loyaltyPhone").value.trim(),out=$("loyaltyResult");
+ if(!cardToken){out.innerHTML='<div class="notice">Para consultar tu tarjeta, abre el enlace o QR personal que te entregó BLOOM.</div>';return}
+ if(!phone){out.innerHTML='<div class="notice">Escribe el teléfono registrado.</div>';return}
+ out.innerHTML='<div class="spinner">Buscando tu tarjeta...</div>';
+ const {data,error}=await db.rpc("lookup_loyalty_card",{p_code:cardToken,p_phone:phone});
+ if(error){out.innerHTML='<div class="notice">No se pudo consultar la tarjeta. BLOOM debe activar esta función en la base de datos.</div>';console.error(error);return}
+ const c=Array.isArray(data)?data[0]:data;
+ if(!c){out.innerHTML='<div class="notice">No encontramos una tarjeta con esos datos. Revisa el teléfono o escríbenos por WhatsApp.</div>';return}
+ out.innerHTML='<div class="account"><b>'+escapeHtml(c.full_name)+'</b><p><strong>'+Number(c.stamps)+'/10 sellos</strong></p><div style="height:10px;background:#eaf1f4;border-radius:20px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,Number(c.stamps)*10)+'%;background:var(--red)"></div></div><p>Ciclos completados: '+Number(c.completed_cycles)+'</p><p>¡Gracias por formar parte de BLOOM!</p></div>';
+}
+$("lookupLoyalty").onclick=lookupLoyalty;
+if(cardToken){$("mi-tarjeta").scrollIntoView({behavior:"smooth"});$("loyaltyPhone").focus()}
+
 loadCart();
 loadProducts();
 loadAccounts();
