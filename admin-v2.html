@@ -32,7 +32,7 @@
  <div class="banks" id="paymentCards"></div>
 </section>
 <section id="loyalty" class="view">
- <div class="section"><h2>Tarjetas de fidelidad</h2><button class="btn red" id="newLoyalty">＋ Registrar cliente</button></div>
+ <div class="section"><div><h2>Tarjetas de fidelidad</h2><p class="muted">Administra el programa, registra clientes y crea sus tarjetas.</p></div><button class="btn red" id="newLoyalty">＋ Registrar cliente</button></div><div class="panel" style="margin-bottom:14px"><div class="toolbar" style="justify-content:space-between"><div><b>Programa de fidelidad</b><p class="muted" style="margin:5px 0 0">Activa la consulta de tarjetas para tus clientes en la tienda.</p></div><label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="loyaltyEnabled" style="width:22px;height:22px"> Activado</label></div><p id="loyaltySettingMsg" class="muted">La activación se configura desde aquí.</p></div>
  <div class="panel">
   <div class="toolbar"><input id="loyaltySearch" placeholder="Buscar cliente por nombre, teléfono o código"><button class="btn soft" id="refreshLoyalty">Actualizar</button></div>
   <div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Teléfono</th><th>Sellos</th><th>Ciclos</th><th>QR / Acciones</th></tr></thead><tbody id="loyaltyRows"></tbody></table></div>
