@@ -12,7 +12,7 @@
   --blue2:#79cde3;
   --navy:#071f3d;
   --red:#d95b63;
-  --cream:#fffaf7;
+  --cream:#f3fbfd;
   --white:#fff;
   --text:#182333;
   --muted:#6d7785;
@@ -22,17 +22,17 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);color:var(--text)}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--blue);color:var(--text)}
 button,input{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .topbar{background:var(--navy);color:#fff;text-align:center;padding:8px 14px;font-size:12px;letter-spacing:.5px}
-header{position:sticky;top:0;z-index:30;background:rgba(255,250,247,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(7,31,61,.08)}
+header{position:sticky;top:0;z-index:30;background:rgba(243,251,253,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(7,31,61,.08)}
 .header-inner{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:10px;min-width:max-content}
-.logo-mark{width:43px;height:43px;border-radius:50% 45% 55% 50%;background:linear-gradient(135deg,var(--blue2),var(--red));display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 7px 18px rgba(121,205,227,.35)}
-.brand strong{font-family:Georgia,serif;letter-spacing:2px;font-size:18px;color:var(--navy)}
-.brand small{display:block;color:var(--red);letter-spacing:2px;font-size:9px;font-weight:800}
+.logo-mark{display:none}
+.brand strong{font-family:Georgia,serif;letter-spacing:1px;font-size:22px;color:var(--red)}
+.brand small{display:none}
 .search{flex:1;position:relative;max-width:480px;margin:auto}
 .search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:999px;padding:13px 45px 13px 18px;outline:none;box-shadow:0 4px 16px rgba(7,31,61,.04)}
 .search input:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(121,205,227,.15)}
@@ -78,14 +78,14 @@ main{max-width:1200px;margin:auto;padding:34px 20px 70px}
 .accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
 .account{border:1px solid var(--line);border-radius:17px;padding:15px;background:#fbfdfe}
 .account b{color:var(--navy)}
-footer{background:var(--navy);color:#fff;margin-top:20px}
+footer{background:var(--blue2);color:var(--navy);margin-top:20px}
 .footer-inner{max-width:1200px;margin:auto;padding:42px 20px 28px;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
 .footer-title{font-family:Georgia,serif;font-size:24px}
-.footer p{color:#b9c7d6;font-size:13px;max-width:430px}
+.footer p{color:#29445f;font-size:13px;max-width:430px}
 .socials{display:flex;gap:10px;flex-wrap:wrap}
-.social{background:#fff;color:var(--navy);border-radius:999px;padding:11px 15px;font-weight:850;font-size:13px}
-.social.whatsapp{background:#dff7e8}
-.copyright{border-top:1px solid rgba(255,255,255,.12);padding:14px 20px;text-align:center;color:#91a5b9;font-size:11px}
+.social{background:var(--red);color:#fff;border-radius:999px;padding:12px 18px;font-weight:850;font-size:13px;box-shadow:0 9px 22px rgba(217,91,99,.25)}
+.social.whatsapp{background:var(--red)}
+.copyright{border-top:1px solid rgba(7,31,61,.12);padding:14px 20px;text-align:center;color:#29445f;font-size:11px}
 .modal{position:fixed;inset:0;background:rgba(4,18,35,.55);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:14px}
 .modal.show{display:flex}
 .sheet{background:#fff;width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:27px;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.25)}
@@ -98,7 +98,7 @@ footer{background:var(--navy);color:#fff;margin-top:20px}
 .qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px}
 .total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;padding:18px 0}
 .checkout{display:grid;gap:10px}
-.checkout input,.checkout textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+.checkout input,.checkout textarea,.checkout select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;background:#fff}
 .checkout textarea{min-height:80px;resize:vertical}
 .notice{background:#f1fbfd;border-left:4px solid var(--blue2);padding:12px;border-radius:10px;font-size:13px}
 .spinner{text-align:center;padding:35px;color:var(--muted)}
@@ -113,8 +113,7 @@ footer{background:var(--navy);color:#fff;margin-top:20px}
 <header>
   <div class="header-inner">
     <a class="brand" href="#">
-      <div class="logo-mark">B</div>
-      <div><strong>BLOOM</strong><small>ACCESORIOS</small></div>
+      <div><strong>Bloom accesorios</strong></div>
     </a>
     <div class="search">
       <input id="search" type="search" placeholder="Buscar collares, pulseras, anillos..." autocomplete="off">
@@ -136,7 +135,7 @@ footer{background:var(--navy);color:#fff;margin-top:20px}
 <section class="hero">
   <div class="hero-card">
     <div class="hero-content">
-      <div class="eyebrow">BETA 5.1 · EDICIÓN DEFINITIVA</div>
+      <div class="eyebrow">JOYERÍA Y ACCESORIOS</div>
       <h1>BLOOM</h1>
       <p>Accesorios que florecen contigo. Descubre piezas para expresar tu estilo, tu fe y lo que te hace especial.</p>
       <div class="hero-actions">
@@ -155,7 +154,9 @@ footer{background:var(--navy);color:#fff;margin-top:20px}
     <div class="section-head" style="margin:0">
       <div><h2>💳 Métodos de pago</h2><span>Realiza tu transferencia y envíanos el comprobante por WhatsApp.</span></div>
     </div>
-    <div class="notice">Después de realizar tu pago, confirma tu pedido por WhatsApp para que podamos verificarlo.</div>
+    <div class="notice">Elige cómo deseas pagar. Los pedidos quedan pendientes hasta que BLOOM confirme el pago.</div>
+    <div id="paymentMethods" class="accounts"></div>
+    <p class="notice">¿Quieres personalizar tu collar? Puedes enviarnos tus ideas o fotos de referencia por WhatsApp.</p>
     <div id="accounts" class="accounts"></div>
   </section>
 </main>
@@ -182,6 +183,7 @@ footer{background:var(--navy);color:#fff;margin-top:20px}
     <div class="checkout">
       <input id="customerName" placeholder="Tu nombre">
       <input id="customerPhone" placeholder="Tu teléfono">
+      <select id="paymentMethod" aria-label="Método de pago"><option value="whatsapp">Coordinar por WhatsApp</option><option value="bank_transfer">Transferencia bancaria</option><option value="dilo">Pagar de forma Dilo</option></select>
       <textarea id="customerNote" placeholder="Dirección o indicaciones para el pedido"></textarea>
       <div class="notice">Al continuar se abrirá WhatsApp con el resumen de tu pedido.</div>
       <button class="primary" id="whatsappOrder">💬 Confirmar pedido por WhatsApp</button>
@@ -196,6 +198,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let products = [];
 let accounts = [];
+let paymentSettings = [];
 let cart = {};
 let activeFilter = "all";
 let searchTerm = "";
@@ -303,6 +306,18 @@ async function loadProducts(){
   render(); renderCart();
 }
 
+async function loadPaymentSettings(){
+  const {data,error}=await db.from("payment_settings").select("method,title,instructions,active").eq("active",true).order("id");
+  if(error){console.error("payment_settings",error);return;}
+  paymentSettings=data||[];
+  const labels={dilo:"Pagar de forma Dilo",bank_transfer:"Transferencia bancaria",whatsapp:"Coordinar por WhatsApp"};
+  const select=$("paymentMethod");
+  const current=select.value;
+  select.innerHTML=paymentSettings.map(x=>`<option value="${escapeAttr(x.method)}">${escapeHtml(x.title||labels[x.method]||x.method)}</option>`).join("") || '<option value="whatsapp">Coordinar por WhatsApp</option><option value="bank_transfer">Transferencia bancaria</option>';
+  if([...select.options].some(o=>o.value===current))select.value=current;
+  $("paymentMethods").innerHTML=paymentSettings.map(x=>`<div class="account"><b>${escapeHtml(x.title||labels[x.method]||x.method)}</b><p>${escapeHtml(x.instructions|| (x.method==="dilo"?"Solicita el código QR directamente por WhatsApp. No se muestra públicamente.":"Te compartiremos los detalles al confirmar tu pedido."))}</p></div>`).join("") || '<div class="account"><b>Transferencia bancaria</b><p>Las cuentas disponibles aparecen en esta sección.</p></div><div class="account"><b>WhatsApp</b><p>Escríbenos para coordinar tu pedido.</p></div>';
+}
+
 async function loadAccounts(){
   const {data,error}=await db.from("bank_accounts").select("*").eq("active",true).order("created_at",{ascending:false});
   if(error){console.error(error);$("accounts").innerHTML="<div class='empty'>No se pudieron cargar las cuentas bancarias.</div>";return;}
@@ -314,6 +329,7 @@ function subscribe(){
   db.channel("bloom-live")
     .on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>loadProducts())
     .on("postgres_changes",{event:"*",schema:"public",table:"bank_accounts"},()=>loadAccounts())
+    .on("postgres_changes",{event:"*",schema:"public",table:"payment_settings"},()=>loadPaymentSettings())
     .subscribe();
 }
 
