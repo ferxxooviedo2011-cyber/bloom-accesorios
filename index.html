@@ -330,6 +330,7 @@ function subscribe(){
     .on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>loadProducts())
     .on("postgres_changes",{event:"*",schema:"public",table:"bank_accounts"},()=>loadAccounts())
     .on("postgres_changes",{event:"*",schema:"public",table:"payment_settings"},()=>loadPaymentSettings())
+    .on("postgres_changes",{event:"*",schema:"public",table:"payment_settings"},()=>loadPaymentSettings())
     .subscribe();
 }
 
@@ -342,17 +343,25 @@ document.querySelectorAll("#nav button").forEach(btn=>btn.addEventListener("clic
 $("cartOpen").onclick=()=>{$("cartModal").classList.add("show");renderCart()};
 $("cartClose").onclick=()=>$("cartModal").classList.remove("show");
 $("cartModal").addEventListener("click",e=>{if(e.target===$("cartModal"))$("cartModal").classList.remove("show")});
-$("whatsappOrder").onclick=()=>{
-  const rows=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>Number(x.id)===Number(id));return p?`• ${p.name} x${q} = ${money(Number(p.price)*q)}`:""}).filter(Boolean);
+$("whatsappOrder").onclick=async()=>{
+  const rows=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>Number(x.id)===Number(id));return p?{product_id:p.id,name:p.name,quantity:q,unit_price:Number(p.price),subtotal:Number(p.price)*q}:null}).filter(Boolean);
   if(!rows.length){alert("Tu carrito está vacío.");return}
-  const total=Object.entries(cart).reduce((s,[id,q])=>{const p=products.find(x=>Number(x.id)===Number(id));return s+(p?Number(p.price)*q:0)},0);
-  const msg=`Hola BLOOM ACCESORIOS 🌸\n\nQuiero realizar este pedido:\n${rows.join("\n")}\n\nTotal: ${money(total)}\n\nNombre: ${$("customerName").value||"No indicado"}\nTeléfono: ${$("customerPhone").value||"No indicado"}\nIndicaciones: ${$("customerNote").value||"No indicadas"}\n\nQuedo pendiente de la confirmación.`;
+  const total=rows.reduce((sum,x)=>sum+x.subtotal,0);
+  const method=$("paymentMethod").value;
+  const orderPayload={customer_name:$("customerName").value.trim()||"Cliente BLOOM",customer_phone:$("customerPhone").value.trim()||null,items:rows,total,payment_method:method,payment_status:"pending",customer_note:$("customerNote").value.trim()||null};
+  $("whatsappOrder").disabled=true;$("whatsappOrder").textContent="Guardando pedido...";
+  const {data:order,error}=await db.from("orders").insert(orderPayload).select("id").single();
+  $("whatsappOrder").disabled=false;$("whatsappOrder").textContent="💬 Confirmar pedido por WhatsApp";
+  if(error){console.error(error);alert("No se pudo registrar el pedido: "+error.message+". Puedes escribirnos directamente por WhatsApp.");return;}
+  const methodNames={dilo:"Dilo (solicitaré el QR por WhatsApp; pendiente de verificación)",bank_transfer:"Transferencia bancaria",whatsapp:"Coordinar por WhatsApp"};
+  const msg=`Hola BLOOM ACCESORIOS 🌸\n\nQuiero realizar este pedido:\n${rows.map(x=>"• "+x.name+" x"+x.quantity+" = "+money(x.subtotal)).join("\n")}\n\nTotal: ${money(total)}\nMétodo de pago: ${methodNames[method]||method}\nPedido: #${order.id} (pendiente de verificación)\n\nNombre: ${$("customerName").value||"No indicado"}\nTeléfono: ${$("customerPhone").value||"No indicado"}\nIndicaciones: ${$("customerNote").value||"No indicadas"}\n\nQuedo pendiente de la confirmación.`;
   window.open("https://wa.me/50494439739?text="+encodeURIComponent(msg),"_blank");
 };
 
 loadCart();
 loadProducts();
 loadAccounts();
+loadPaymentSettings();
 subscribe();
 </script>
 </body>
